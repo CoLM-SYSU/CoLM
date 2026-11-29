@@ -373,6 +373,7 @@ OBJS_MAIN = \
 				MOD_Lulcc_MassEnergyConserve.o            \
 				MOD_Lulcc_Initialize.o                    \
 				MOD_Lulcc_Driver.o                        \
+				MOD_Lulcc_Reinit.o                        \
 				CoLMDRIVER.o                              \
 				CoLMMAIN.o                                \
 				CoLM.o

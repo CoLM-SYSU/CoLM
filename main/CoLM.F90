@@ -86,6 +86,7 @@ PROGRAM CoLM
 
 #ifdef LULCC
    USE MOD_Lulcc_Driver
+   USE MOD_Lulcc_Reinit, only: LulccReinit
 #endif
 
 #ifdef CoLMDEBUG
@@ -99,7 +100,7 @@ PROGRAM CoLM
    USE MOD_SnowSnicar, only: SnowAge_init, SnowOptics_init
 #endif
    USE MOD_Aerosol, only: AerosolDepInit, AerosolDepReadin
-   USE MOD_Emissivity, only: EmissivityInit, EmissivityReadin, EmissivityRebuildMapping
+   USE MOD_Emissivity, only: EmissivityInit, EmissivityReadin
 
    USE MOD_ParameterOptimization
 
@@ -559,10 +560,7 @@ PROGRAM CoLM
             CALL hist_init (dir_hist, lulcc_call=.true.)
             CALL allocate_1D_Fluxes
 
-            IF (DEF_USE_SatelliteEmissivity) THEN
-               CALL EmissivityRebuildMapping ()
-               CALL EmissivityReadin (jdate)
-            ENDIF
+            CALL LulccReinit (jdate, month, itstamp, n_spinupcycle)
          ENDIF
 #endif
 

@@ -1852,6 +1852,26 @@ ENDIF
          CALL CoLM_stop ()
 #endif
 
+#if (defined CatchLateralFlow)
+         write(*,*) '                  *****                  '
+         write(*,*) 'Fatal ERROR: LULCC with CatchLateralFlow is not supported yet. STOP! '
+         CALL CoLM_stop ()
+#endif
+
+#ifdef DataAssimilation
+         IF (DEF_DA_TWS .or. DEF_DA_SM) THEN
+            write(*,*) '                  *****                  '
+            write(*,*) 'Fatal ERROR: LULCC with DataAssimilation is not supported yet. STOP! '
+            CALL CoLM_stop ()
+         ENDIF
+#endif
+
+#ifdef CaMa_Flood
+         write(*,*) '                  *****                  '
+         write(*,*) 'Fatal ERROR: LULCC with CaMa_Flood is not supported yet. STOP! '
+         CALL CoLM_stop ()
+#endif
+
 #endif
 
 #if (defined DEF_LAI_CHANGE_YEARLY)

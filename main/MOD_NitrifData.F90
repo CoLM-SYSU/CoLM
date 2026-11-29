@@ -20,7 +20,7 @@ MODULE MOD_NitrifData
 
 CONTAINS
 
-   SUBROUTINE init_nitrif_data (time)
+   SUBROUTINE init_nitrif_data (time, lulcc_call)
 
 !-----------------------------------------------------------------------
 ! !DESCRIPTION:
@@ -36,11 +36,16 @@ CONTAINS
    IMPLICIT NONE
 
    type(timestamp), intent(in) :: time
+   logical, intent(in), optional :: lulcc_call
 
    ! Local Variables
    character(len=256) :: file_nitrif
    real(r8), allocatable :: lat(:), lon(:)
    integer :: month, mday
+
+      IF (present(lulcc_call)) THEN
+         CALL mg2p_nitrif%forc_free_mem ()
+      ENDIF
 
       file_nitrif = trim(DEF_dir_runtime)//'/nitrif/CONC_O2_UNSAT/CONC_O2_UNSAT_l01.nc'
 

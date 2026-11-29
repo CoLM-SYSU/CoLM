@@ -314,6 +314,7 @@ OBJS_MAIN = \
 				MOD_FrictionVelocity.o                    \
 				MOD_TurbulenceLEddy.o                     \
 				MOD_Ozone.o                               \
+				MOD_Emissivity.o                          \
 				MOD_CanopyLayerProfile.o                  \
 				MOD_LeafTemperature.o                     \
 				MOD_LeafTemperaturePC.o                   \

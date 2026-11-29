@@ -110,6 +110,7 @@ CONTAINS
 
    USE MOD_Precision
    USE MOD_Vars_Global
+   USE MOD_Vars_TimeInvariants, only: em_satellite
    USE MOD_Const_PFT
    USE MOD_Const_Physical, only: denh2o,roverg,hvap,hsub,rgas,cpair,&
                                  stefnc,denice,tfrz,vonkar,grav,cpliq,cpice
@@ -136,7 +137,8 @@ CONTAINS
 #endif
    USE MOD_SPMD_Task
    USE MOD_Namelist, only: DEF_USE_PLANTHYDRAULICS, DEF_RSS_SCHEME, DEF_SPLIT_SOILSNOW, &
-                           DEF_USE_LCT,DEF_USE_PFT,DEF_USE_PC,DEF_PC_CROP_SPLIT
+                           DEF_USE_LCT,DEF_USE_PFT,DEF_USE_PC,DEF_PC_CROP_SPLIT, &
+                           DEF_USE_SatelliteEmissivity
 #if (defined CaMa_Flood) || (defined GridRiverLakeFlow)
    USE MOD_CaMa_colmCaMa, only: get_fldevp
 #ifdef CaMa_Flood
@@ -515,6 +517,13 @@ CONTAINS
 
       ! emissivity
       emg = 0.96
+
+      IF (DEF_USE_SatelliteEmissivity) THEN
+         IF (em_satellite(ipatch) > 0.5 .and. em_satellite(ipatch) <= 1.0) THEN
+            emg = min(0.96, em_satellite(ipatch))
+         ENDIF
+      ENDIF
+
       IF (scv>0. .or. patchtype==3) emg = 0.97
 
       ! fluxes

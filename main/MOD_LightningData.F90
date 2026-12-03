@@ -25,7 +25,7 @@ MODULE MOD_LightningData
 
 CONTAINS
 
-   SUBROUTINE init_lightning_data (idate)
+   SUBROUTINE init_lightning_data (idate, lulcc_call)
 
 !-----------------------------------------------------------------------
 ! !DESCTIPTION:
@@ -44,10 +44,15 @@ CONTAINS
    IMPLICIT NONE
 
    integer, intent(in) :: idate(3)
+   logical, intent(in), optional :: lulcc_call
 
    ! Local Variables
    real(r8), allocatable :: lat(:), lon(:)
    integer :: itime
+
+      IF (present(lulcc_call)) THEN
+         CALL mg2p_lnfm%forc_free_mem ()
+      ENDIF
 
       file_lightning = trim(DEF_dir_runtime) // &
          '/fire/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc'

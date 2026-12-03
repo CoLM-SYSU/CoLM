@@ -295,7 +295,7 @@ CONTAINS
    END SUBROUTINE AerosolFluxes
 
 
-   SUBROUTINE AerosolDepInit ()
+   SUBROUTINE AerosolDepInit (lulcc_call)
 
    USE MOD_Namelist
    USE MOD_Grid
@@ -304,7 +304,13 @@ CONTAINS
    USE MOD_LandPatch
    IMPLICIT NONE
 
+   logical, intent(in), optional :: lulcc_call
+
    real(r8), allocatable :: lat(:), lon(:)
+
+      IF (present(lulcc_call)) THEN
+         CALL mg2p_aerdep%forc_free_mem ()
+      ENDIF
 
       IF (DEF_Aerosol_Clim) THEN
          ! climatology data

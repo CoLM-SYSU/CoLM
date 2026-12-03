@@ -179,7 +179,7 @@ CONTAINS
    END SUBROUTINE CalcOzoneStress
 
 
-   SUBROUTINE init_ozone_data (idate)
+   SUBROUTINE init_ozone_data (idate, lulcc_call)
 
 !-----------------------------------------------------------------------
 ! !DESCRIPTION:
@@ -198,12 +198,17 @@ CONTAINS
    IMPLICIT NONE
 
    integer, intent(in) :: idate(3)
+   logical, intent(in), optional :: lulcc_call
 
    ! Local Variables
    real(r8), allocatable :: lat(:), lon(:)
    integer :: itime
    integer :: iyear, month, mday
    character(len=8) :: syear, smonth
+
+      IF (present(lulcc_call)) THEN
+         CALL mg2p_ozone%forc_free_mem ()
+      ENDIF
 
 !     CALL julian2monthday(idate(1),idate(2),month,mday)
 !     iyear = idate(1)

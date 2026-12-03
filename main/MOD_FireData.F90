@@ -24,7 +24,7 @@ MODULE MOD_FireData
 
 CONTAINS
 
-   SUBROUTINE init_fire_data (YY)
+   SUBROUTINE init_fire_data (YY, lulcc_call)
 
 !-----------------------------------------------------------------------
 ! !DESCRIPTION:
@@ -42,10 +42,15 @@ CONTAINS
    IMPLICIT NONE
 
       integer, intent(in) :: YY
+      logical, intent(in), optional :: lulcc_call
 
       ! Local Variables
       real(r8), allocatable :: lat(:), lon(:)
       type(block_data_real8_2d) :: f_xy_fire
+
+      IF (present(lulcc_call)) THEN
+         CALL mg2p_fire%forc_free_mem ()
+      ENDIF
 
 !      file_fire = trim(DEF_dir_runtime) // '/fire/abm_colm_double_fillcoast.nc'
       file_fire = trim(DEF_dir_runtime) // '/fire/abm_colm_double_fillcoast_c260910.nc'

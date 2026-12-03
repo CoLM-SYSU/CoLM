@@ -52,7 +52,7 @@ MODULE MOD_CheckEquilibrium
 CONTAINS
 
    !-----------------------------------------------------------------------
-   SUBROUTINE CheckEqb_init (n_spinupcycle, lc_year)
+   SUBROUTINE CheckEqb_init (n_spinupcycle, lc_year, lulcc_call)
 
    USE MOD_Utils
    USE MOD_Vars_Global,        only: nl_soil
@@ -66,6 +66,7 @@ CONTAINS
 
    integer, intent(in) :: n_spinupcycle
    integer, intent(in) :: lc_year
+   logical, intent(in), optional :: lulcc_call
 
    ! Local Variable
    integer :: ilev, ip, ie, ipxl
@@ -74,6 +75,13 @@ CONTAINS
 
 
       IF (.not. DEF_CheckEquilibrium) RETURN
+
+      IF (present(lulcc_call)) THEN
+         CALL CheckEqb_final ()
+#ifndef SinglePoint
+         CALL map_check%forc_free_mem ()
+#endif
+      ENDIF
 
       IF (p_is_worker) THEN
          IF (numpatch > 0) THEN

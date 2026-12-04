@@ -2,23 +2,36 @@
 # mpif90 - gfortran 
 # 
 
-  FF = mpif90 -fopenmp
+  OPENMP_FLAGS = -fopenmp
+  FF = mpif90 $(if $(filter YES,$(CaMa)),$(OPENMP_FLAGS))
+
+# setup-fortran supplies FC; use it for MPI wrappers and CaMa as well.
+ifeq ($(origin FC),default)
+  FC = gfortran
+endif
+  FC ?= gfortran
+  export OMPI_FC ?= $(FC)
+  export MPICH_FC ?= $(FC)
+  export I_MPI_F90 ?= $(FC)
+  export I_MPI_FC ?= $(FC)
    
+  NETCDF_AUTO ?= 1
   NETCDF_LIB = /usr/lib/x86_64-linux-gnu
   NETCDF_INC = /usr/include
 
   MOD_CMD = -J
 
 # determine the gfortran version
-  GCC_VERSION := "`gcc -dumpversion`"
-  IS_GCC_ABOVE_10 := $(shell expr "$(GCC_VERSION)" ">=" "10")
+  GCC_VERSION := $(shell OMPI_FC="$(OMPI_FC)" MPICH_FC="$(MPICH_FC)" I_MPI_F90="$(I_MPI_F90)" I_MPI_FC="$(I_MPI_FC)" $(FF) -dumpversion | cut -d. -f1)
+  IS_GCC_ABOVE_10 := $(shell test "$(GCC_VERSION)" -ge 10 && echo 1)
+# Keep debug optimization independent of MPI wrapper defaults.
   ifeq "$(IS_GCC_ABOVE_10)" "1" 
-     FOPTS = -fdefault-real-8 -ffree-form -C -g -u -xcheck=stkovf \
+     FOPTS = -O0 -fno-lto -fdefault-real-8 -ffree-form -C -g -u -xcheck=stkovf \
            -ffpe-trap=invalid,zero,overflow -fbounds-check \
            -mcmodel=medium -fbacktrace -fdump-core -cpp \
            -ffree-line-length-0 -fallow-argument-mismatch 
   else
-     FOPTS = -fdefault-real-8 -ffree-form -C -g -u -xcheck=stkovf \
+     FOPTS = -O0 -fno-lto -fdefault-real-8 -ffree-form -C -g -u -xcheck=stkovf \
            -ffpe-trap=invalid,zero,overflow -fbounds-check \
            -mcmodel=medium -fbacktrace -fdump-core -cpp \
            -ffree-line-length-0
@@ -45,8 +58,8 @@ DCDF=-DUseCDF -DUseCDF_CMF
 #DATM=-DNoAtom
 CFLAGS=$(DMPI) $(DCDF) $(DATM) 
 #----
-FCMP = /usr/bin/gfortran -fopenmp
-FC   = /usr/bin/gfortran 
+FCMP = $(FC) -fopenmp
+FC   ?= gfortran
 
 LFLAGS =
 FFLAGS = -O3 -Wall -cpp -free -fimplicit-none -fbounds-check -fbacktrace 

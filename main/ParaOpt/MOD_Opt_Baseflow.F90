@@ -173,6 +173,38 @@ CONTAINS
 
    END SUBROUTINE Opt_Baseflow_final
 
+   ! -----
+   SUBROUTINE Opt_Baseflow_lulcc_reinit ()
+
+!-----------------------------------------------------------------------
+! !DESCRIPTION:
+!  Reset the baseflow scaling and optimization accumulators for the new
+!  patch set after LULCC.
+!-----------------------------------------------------------------------
+
+   USE MOD_LandPatch,          only: numpatch
+   USE MOD_Vars_TimeVariables, only: zwt
+   IMPLICIT NONE
+
+      CALL Opt_Baseflow_final ()
+
+      IF (p_is_worker .and. numpatch > 0) THEN
+
+         allocate (scale_baseflow(numpatch))
+         scale_baseflow = 1._r8
+
+         IF (DEF_Optimize_Baseflow) THEN
+            allocate (zwt_init  (numpatch));  zwt_init  (:) = zwt
+            allocate (rchg_year (numpatch));  rchg_year (:) = spval
+            allocate (rsub_year (numpatch));  rsub_year (:) = spval
+         ENDIF
+
+      ENDIF
+
+      iter_bf_opt = 0
+
+   END SUBROUTINE Opt_Baseflow_lulcc_reinit
+
    !-----------------------------------------------------------------------
    SUBROUTINE add_spv (var, s, dt)
 

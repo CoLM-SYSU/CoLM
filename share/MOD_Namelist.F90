@@ -409,6 +409,9 @@ MODULE MOD_Namelist
    ! character(len=256) :: DEF_file_satellite_params = 'null'
    ! character(len=256) :: DEF_sla_varname           = 'null'
 
+   ! .true. use satellite monthly climatology surface emissivity
+   logical :: DEF_USE_SatelliteEmissivity     = .false.
+
    ! .true. read aerosol deposition data from file or .false. set in the code
    logical :: DEF_Aerosol_Readin              = .true.
 
@@ -1370,6 +1373,7 @@ CONTAINS
       DEF_USE_SNICAR,                         &
       DEF_Aerosol_Readin,                     &
       DEF_Aerosol_Clim,                       &
+      DEF_USE_SatelliteEmissivity,             &
       DEF_USE_EstimatedRiverDepth,            &
       DEF_Reservoir_Method,                   &
       DEF_GRIDBASED_ROUTING_MAX_DT,           &
@@ -1819,6 +1823,26 @@ ENDIF
          CALL CoLM_stop ()
 #endif
 
+#if (defined CatchLateralFlow)
+         write(*,*) '                  *****                  '
+         write(*,*) 'Fatal ERROR: LULCC with CatchLateralFlow is not supported yet. STOP! '
+         CALL CoLM_stop ()
+#endif
+
+#ifdef DataAssimilation
+         IF (DEF_DA_TWS .or. DEF_DA_SM) THEN
+            write(*,*) '                  *****                  '
+            write(*,*) 'Fatal ERROR: LULCC with DataAssimilation is not supported yet. STOP! '
+            CALL CoLM_stop ()
+         ENDIF
+#endif
+
+#ifdef CaMa_Flood
+         write(*,*) '                  *****                  '
+         write(*,*) 'Fatal ERROR: LULCC with CaMa_Flood is not supported yet. STOP! '
+         CALL CoLM_stop ()
+#endif
+
 #endif
 
 #if (defined DEF_LAI_CHANGE_YEARLY)
@@ -2210,6 +2234,7 @@ ENDIF
 
       CALL mpi_bcast (DEF_Aerosol_Readin                     ,1   ,mpi_logical   ,p_address_master ,p_comm_glb ,p_err)
       CALL mpi_bcast (DEF_Aerosol_Clim                       ,1   ,mpi_logical   ,p_address_master ,p_comm_glb ,p_err)
+      CALL mpi_bcast (DEF_USE_SatelliteEmissivity            ,1   ,mpi_logical   ,p_address_master ,p_comm_glb ,p_err)
 
       CALL mpi_bcast (DEF_USE_EstimatedRiverDepth            ,1   ,mpi_logical   ,p_address_master ,p_comm_glb ,p_err)
       CALL mpi_bcast (DEF_Reservoir_Method                   ,1   ,mpi_integer   ,p_address_master ,p_comm_glb ,p_err)

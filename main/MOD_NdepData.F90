@@ -27,7 +27,7 @@ MODULE MOD_NdepData
 
 CONTAINS
 
-   SUBROUTINE init_ndep_data_annually (YY)
+   SUBROUTINE init_ndep_data_annually (YY, lulcc_call)
 
 !-----------------------------------------------------------------------
 ! !DESCRIPTION:
@@ -43,9 +43,14 @@ CONTAINS
    IMPLICIT NONE
 
    integer, intent(in) :: YY
+   logical, intent(in), optional :: lulcc_call
 
    ! Local Variables
    real(r8), allocatable :: lat(:), lon(:)
+
+      IF (present(lulcc_call)) THEN
+         CALL mg2p_ndep%forc_free_mem ()
+      ENDIF
 
       file_ndep = trim(DEF_dir_runtime) // &
                   '/ndep/fndep_colm_hist_simyr1849-2006_1.9x2.5_c100428.nc'
@@ -64,7 +69,7 @@ CONTAINS
 
    END SUBROUTINE init_ndep_data_annually
 
-   SUBROUTINE init_ndep_data_monthly (YY,MM)
+   SUBROUTINE init_ndep_data_monthly (YY,MM, lulcc_call)
 
 !-----------------------------------------------------------------------
 ! !DESCRIPTION:
@@ -80,9 +85,14 @@ CONTAINS
    IMPLICIT NONE
 
    integer, intent(in) :: YY,MM
+   logical, intent(in), optional :: lulcc_call
 
    ! Local Variables
    real(r8), allocatable :: lat(:), lon(:)
+
+      IF (present(lulcc_call)) THEN
+         CALL mg2p_ndep%forc_free_mem ()
+      ENDIF
 
       file_ndep = trim(DEF_dir_runtime) // '/ndep/fndep_colm_monthly.nc'
 

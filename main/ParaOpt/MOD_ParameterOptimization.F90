@@ -20,6 +20,15 @@ CONTAINS
    END SUBROUTINE ParaOpt_init
 
    ! -----
+   SUBROUTINE ParaOptLulccReinit ()
+
+   IMPLICIT NONE
+
+      CALL Opt_Baseflow_lulcc_reinit ()
+
+   END SUBROUTINE ParaOptLulccReinit
+
+   ! -----
    SUBROUTINE ParameterOptimization (idate, deltim, is_spinup)
 
    IMPLICIT NONE

@@ -1491,12 +1491,17 @@ ENDIF
                dz_sno_lake (:,u) = 0.   !interface depth lake [m]
 
                t_room        (u) = 283. !temperature of inner building [K]
+               t_roof        (u) = 283. !temperature of roof [K]
+               t_wall        (u) = 283. !temperature of wall [K]
+               tafu          (u) = 283. !temperature of outer building [K]
                troof_inner   (u) = 283. !temperature of inner roof [K]
                twsun_inner   (u) = 283. !temperature of inner sunlit wall [K]
                twsha_inner   (u) = 283. !temperature of inner shaded wall [K]
                Fhac          (u) = 0.   !sensible flux from heat or cool AC [W/m2]
                Fwst          (u) = 0.   !waste heat flux from heat or cool AC [W/m2]
                Fach          (u) = 0.   !flux from inner and outer air exchange [W/m2]
+               Fahe          (u) = 0.   !flux from metabolism and vehicle [W/m2]
+               Fhah          (u) = 0.   !sensible heat flux from heating [W/m2]
                meta          (u) = 0.   !flux from metabolic [W/m2]
                vehc          (u) = 0.   !flux from vehicle [W/m2]
 

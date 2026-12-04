@@ -356,6 +356,7 @@ OBJS_MAIN = \
 				MOD_FrictionVelocity.o                    \
 				MOD_TurbulenceLEddy.o                     \
 				MOD_Ozone.o                               \
+				MOD_Emissivity.o                          \
 				MOD_CanopyLayerProfile.o                  \
 				MOD_LeafTemperature.o                     \
 				MOD_LeafTemperaturePC.o                   \
@@ -436,6 +437,7 @@ OBJS_MAIN = \
 				MOD_Lulcc_Initialize.o                    \
 				MOD_MT_Lulcc.o                            \
 				MOD_Lulcc_Driver.o                        \
+				MOD_Lulcc_Reinit.o                        \
 				MOD_MT_Runtime.o                          \
 				CoLMDRIVER.o                              \
 				CoLMMAIN.o                                \

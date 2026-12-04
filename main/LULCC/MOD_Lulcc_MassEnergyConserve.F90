@@ -813,6 +813,7 @@ ENDIF
                               tol_v = tol_z / maxval(sp_dz)
                               CALL get_zwt_from_wa(porsl(nl_soil,np), theta_r(nl_soil,np), psi0(nl_soil,np), hksati(nl_soil,np), &
                                                    nprms, prms(:,nl_soil), tol_v, tol_z, wa(np), sp_zi(nl_soil), zwt(np)         )
+                              zwt(np) = zwt(np) / 1000.0 ! from mm to m
                            ENDIF
                         ENDIF
 
